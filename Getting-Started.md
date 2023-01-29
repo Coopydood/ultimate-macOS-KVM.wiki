@@ -13,3 +13,23 @@ git clone https://github.com/Coopydood/ultimate-macOS-KVM && cd ultimate-macOS-K
 ```
 
 ***
+
+## Starting Up
+To begin using the project, run the `setup.py` file found in the root of the repo directory. It can be run using the following command:
+```
+./setup.py
+```
+This is your central hub - a macOS-KVM swiss army knife per se. You should use this script to access any other parts of the project, as the other script files **are not intended to be run directly by the user**.
+
+When using the script, make sure you are cd'd into the `ultimate-macOS-KVM` repo directory first. Example:
+```
+[name@hostname ~]$ cd ultimate-macOS-KVM
+[name@hostname ultimate-macOS-KVM]$ ./setup.py
+```
+
+***
+**⚠ WARNING!**
+
+Do *not* use `sudo`. If you're in the habit of running everything with superuser permissions - break that habit before it breaks you.
+
+None of my scripts require `sudo` or root permissions. The only exception to this would be when running a config script *with a physical PCI device passed through using VFIO-PCI*, as this may require superuser permissions as you're dealing with physical devices.
