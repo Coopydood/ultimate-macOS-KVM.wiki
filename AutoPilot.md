@@ -63,3 +63,93 @@ If you _**know**_ your **host** CPU model is supported natively by macOS (i.e. I
 | **Default** |           Accepted          |           _Examples_          |
 |:-----------:|:---------------------------:|:-----------------------------:|
 |    Penryn   | [cpu_model]<br><br><br>host | Broadwell<br>IvyLake<br><br><br>  |
+
+***
+## 6. Set CPU feature arguments
+This lets you change the feature set of the virtual CPU. If you're a nerdy nerd nerd who nerds then you might find benefit in tinkering with this, but otherwise:
+
+**Don't change this unless you know what you're doing.**
+
+|                       **Default**                       |    Accepted    |  _Examples_  |
+|:-------------------------------------------------------:|:--------------:|:------------:|
+| +ssse3,+sse4.2,+popcnt,+avx,+aes,+xsave,+xsaveopt,check | +[arg]<br><br>+[arg1],+[arg2] ... | +kvm<br><br>+avx,+kvm,+ssse3 |
+
+***
+## 7. Set amount of allocated RAM
+This one is very similar to the virtual CPU cores option in that it should be scaled relative to your host's hardware. macOS is surprisingly lenient when it comes to lesser RAM amounts, so you don't need to overdo it. 
+
+My only recommendation would be: [_total host RAM_] − [_host idle RAM usage_] − 1GB >= **total virtual RAM**
+
+Example: If your host has 16GB total RAM, your host uses 4GB of RAM when idle, don't use any more than 11GB of RAM for the virtual machine. ([_16GB_] − [_4GB_] − 1GB = 11GB)
+
+| **Default** |    Accepted   |    _Examples_   |
+|:-----------:|:-------------:|:---------------:|
+|      4G     | [number]**G** | 2G<br>8G<br>16G |
+
+***
+## 8. Set hard disk capacity
+You should think carefully about this one as it might be hard to change later. This is the capacity of your primary virtual hard drive that will be used for your macOS installation. Keep in mind **macOS uses upwards of 40GB for the system**, so you should base your total on how much you think you'll need. 
+
+If you're just testing the project, you can leave it as is. If you plan on using the virtual machine long-term, perhaps make it a bit bigger to give yourself room.
+
+**NOTE: This is a dynamically-growing disk. The virtual hard disk file will grow as you use it. The full capacity is NOT used on the host's storage upon creation. If you've ever used VMware's virtual disks, it's the same as that.** Please also note that the _actual_ virtual capacity of the hard disk may be slightly larger than the value you specify.
+
+| **Default** |    Accepted   |      _Examples_     |
+|:-----------:|:-------------:|:-------------------:|
+|     80G     | [number]**G** | 60G<br>120G<br>256G |
+
+***
+## 9. Set network adapter model
+This one is a bit more picky. macOS has a limited number of network drivers due to the limited hardware configurations that natively run macOS, therefore you need to pick a model with driver support. 
+
+**Based on your target OS you chose earlier, the default option will auto-select the best model for your macOS version.** 
+
+You can still override this if you'd like, but for most people, whatever is auto-selected will be fine.
+
+|          **Default**         |     Accepted    |     _Examples_    |
+|:----------------------------:|:---------------:|:-----------------:|
+| e1000-82545em<br><br>vmxnet3 | [adapter_model] | e1000m<br>vmxnet3 |
+
+***
+## 10. Network MAC address
+The virtual network adapter needs a virtual MAC address to identify it. 
+
+**The default is fine unless you intend on using features such as iMessage and FaceTime, as these services require specific MAC address values.**
+
+In this case, you should use your own custom one, or you can even have the script generate a random compatible one for you. I'd recommend the latter to make it more unique, at the risk of being perhaps a bit less reliable.
+
+|    **Default**    |                Accepted               |                          _Examples_                         |
+|:-----------------:|:-------------------------------------:|:-----------------------------------------------------------:|
+| 00:16:cb:00:21:09 | XX**:**XX**:**XX**:**XX**:**XX**:**XX | 00:16:cb:00:48:02<br>00:16:ca:00:27:09<br>00:16:cr:00:87:33 |
+
+***
+## 11. macOS Recovery image file
+To install macOS, you'll need an image of the macOS Recovery. 
+
+The script can automatically download a recovery image of a macOS version of your choosing, or you can use one you already have. If you are using a custom image, it should be in the ***.img** format. You can drag a file onto the terminal window, or place a file called `BaseSystem.img` in the root of the project directory to have it be detected automatically. If it is in the ***.dmg** format - this is okay - the script will automatically detect this and convert it for you during the configuration process.
+
+You can also choose to skip this step, but this is not recommended.
+
+|   **Default**  |                  Accepted                  |                                  _Examples_                                 |
+|:--------------:|:------------------------------------------:|:---------------------------------------------------------------------------:|
+| BaseSystem.img | [file_name].img<br><br><br>[file_name].dmg | BaseSystem.img<br>macOSRecovery.img<br><br>BaseSystem.dmg<br>InstallESD.dmg |
+
+***
+## Review your preferences
+You'll now get a chance to see your choices displayed in the form of a summary screen. An example of this screen can be found below:
+
+![AutoPilot summary screen](https://github.com/Coopydood/ultimate-macOS-KVM/assets/39441479/996fb2b5-28ef-4949-bbc3-4107193b1187)
+
+From here, you can confirm and continue, go back and change your settings, start over, or exit entirely.
+
+***
+## Process checklist
+The process checklist is displayed upon confirming your preferences, in the form of a traffic light system.
+
+|     **Red**     |  **Yellow** | **Green** |
+|:---------------:|:-----------:|:---------:|
+| Not yet started | In progress |  Complete |
+
+![AutoPilot progress screen, showing traffic light system](https://github.com/Coopydood/ultimate-macOS-KVM/assets/39441479/b6390adc-62ff-4a91-bf00-a9b911a5cb29)
+
+If a sub-operation is required, this will be indicated by a dropdown arrow underneath the current parent operation.
