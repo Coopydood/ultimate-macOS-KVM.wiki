@@ -26,9 +26,10 @@ Do NOT include any subversions (i.e. 10.13.6, 10.15.7, etc.).
 
 In project versions v0.8.6 and later, this value is also now used to add a boot entry to the main menu for easy access. Again, this is purely cosmetic but something to consider.
 
-| **Default** |                 Accepted                |        _Examples_        |
-|:-----------:|:---------------------------------------:|:------------------------:|
-|     1015    | 10XX<br>_(10.XX)_<br><br>XX<br>_(>=11)_ | 1013<br>1014<br><br>11<br>12 |
+| **Default** |      Accepted     |  _Examples_  |
+|:-----------:|:-----------------:|:------------:|
+|     1015    | 10XX<br>_(10.XX)_ | 1013<br>1014 |
+|             |   XX<br>_(>=11)_  |   11<br>12   |
 
 ***
 ## 3. Set number of CPU cores
@@ -60,9 +61,10 @@ This sets the model of the virtual CPU, and subsequently what the guest OS recog
 
 If you _**know**_ your **host** CPU model is supported natively by macOS (i.e. Intel Core i3, i5, i7, i9) or at least a **similar variant of a supported model** (such as the i9-10900K being similar to Apple's i9-10910), you can expose the real model to the guest using the `host` value. It might do something. Use at your own risk.
 
-| **Default** |           Accepted          |           _Examples_          |
-|:-----------:|:---------------------------:|:-----------------------------:|
-|    Penryn   | [cpu_model]<br><br><br>host | Broadwell<br>IvyLake<br><br><br>  |
+| **Default** |   Accepted  |      _Examples_      |
+|:-----------:|:-----------:|:--------------------:|
+|    Penryn   | [cpu_model] | Broadwell<br>IvyLake |
+|             |     host    |                      |
 
 ***
 ## 6. Set CPU feature arguments
@@ -70,9 +72,10 @@ This lets you change the feature set of the virtual CPU. If you're a nerdy nerd 
 
 **Don't change this unless you know what you're doing.**
 
-|                       **Default**                       |    Accepted    |  _Examples_  |
-|:-------------------------------------------------------:|:--------------:|:------------:|
-| +ssse3,+sse4.2,+popcnt,+avx,+aes,+xsave,+xsaveopt,check | +[arg]<br><br>+[arg1],+[arg2] ... | +kvm<br><br>+avx,+kvm,+ssse3 |
+|                       **Default**                       |       Accepted      |    _Examples_    |
+|:-------------------------------------------------------:|:-------------------:|:----------------:|
+| +ssse3,+sse4.2,+popcnt,+avx,+aes,+xsave,+xsaveopt,check |        +[arg]       |       +kvm       |
+|                                                         | +[arg1],+[arg2] ... | +avx,+kvm,+ssse3 |
 
 ***
 ## 7. Set amount of allocated RAM
@@ -106,9 +109,10 @@ This one is a bit more picky. macOS has a limited number of network drivers due 
 
 You can still override this if you'd like, but for most people, whatever is auto-selected will be fine.
 
-|          **Default**         |     Accepted    |     _Examples_    |
-|:----------------------------:|:---------------:|:-----------------:|
-| e1000-82545em<br><br>vmxnet3 | [adapter_model] | e1000m<br>vmxnet3 |
+|  **Default**  |     Accepted    |     _Examples_    |
+|:-------------:|:---------------:|:-----------------:|
+| e1000-82545em | [adapter_model] | e1000m<br>vmxnet3 |
+|    vmxnet3    |                 |                   |
 
 ***
 ## 10. Network MAC address
@@ -120,7 +124,7 @@ In this case, you should use your own custom one, or you can even have the scrip
 
 |    **Default**    |                Accepted               |                          _Examples_                         |
 |:-----------------:|:-------------------------------------:|:-----------------------------------------------------------:|
-| 00:16:cb:00:21:09 | XX**:**XX**:**XX**:**XX**:**XX**:**XX | 00:16:cb:00:48:02<br>00:16:ca:00:27:09<br>00:16:cr:00:87:33 |
+| 00:16:cb:00:21:09 | XX:XX:XX:XX:XX:XX | 00:16:cb:00:48:02<br>00:16:ca:00:27:09<br>00:16:cr:00:87:33 |
 
 ***
 ## 11. macOS Recovery image file
@@ -130,9 +134,10 @@ The script can automatically download a recovery image of a macOS version of you
 
 You can also choose to skip this step, but this is not recommended.
 
-|   **Default**  |                  Accepted                  |                                  _Examples_                                 |
-|:--------------:|:------------------------------------------:|:---------------------------------------------------------------------------:|
-| BaseSystem.img | [file_name].img<br><br><br>[file_name].dmg | BaseSystem.img<br>macOSRecovery.img<br><br>BaseSystem.dmg<br>InstallESD.dmg |
+|   **Default**  |     Accepted    |              _Examples_             |
+|:--------------:|:---------------:|:-----------------------------------:|
+| BaseSystem.img | [file_name].img | BaseSystem.img<br>macOSRecovery.img |
+|                | [file_name].dmg |   BaseSystem.dmg<br>InstallESD.dmg  |
 
 ***
 ## Review your preferences
