@@ -140,6 +140,22 @@ You can also choose to skip this step, but this is not recommended.
 |                | [file_name].dmg |   BaseSystem.dmg<br>InstallESD.dmg  |
 
 ***
+## 12. Screen resolution
+As of [v0.9.2](https://github.com/Coopydood/ultimate-macOS-KVM/releases/tag/v0.9.2), you can now pre-select what screen resolution you'd like to use for the virtual screen.
+
+This is done by utilising a pre-made OVMF variable file, with the desired screen resolution built in. Based on what you choose, the corresponding OVMF variable file will be used by AutoPilot to complete setup. 
+
+The default resolution is **1280x720** and is recommended for most users - at least until macOS is installed. However, for a more "native" look, you can choose your monitor's screen resolution if it's supported. This means that in full screen mode, the VM will be running native to your whole screen.
+
+Custom values are not supported. When inputting a value at this stage, you will be given a list of supported resolutions to select from. You must then type the number next to the corresponding resolution to select it, *do not type the resolution itself*.
+
+**NOTE: This becomes irrelevant if you use GPU passthrough. Virtual screens are replaced by your physical monitors and their EDID data, which defines available resolutions. This stage is only useful for those not interested in using passthrough.**
+
+| **Default** |                                             Accepted                                            |       _Examples_      |
+|:-----------:|:-----------------------------------------------------------------------------------------------:|:---------------------:|
+|   1280x720  | 800x600<br>1024x768<br>1280x720<br>1280x1024<br>1440x900<br>1920x1080<br>2560x1440<br>3840x2160 | 1024x768<br>1920x1080 |
+
+***
 ## Review your preferences
 You'll now get a chance to see your choices displayed in the form of a summary screen. An example of this screen can be found below:
 
@@ -158,3 +174,12 @@ The process checklist is displayed upon confirming your preferences, in the form
 ![AutoPilot progress screen, showing traffic light system](https://github.com/Coopydood/ultimate-macOS-KVM/assets/39441479/b6390adc-62ff-4a91-bf00-a9b911a5cb29)
 
 If a sub-operation is required, this will be indicated by a dropdown arrow underneath the current parent operation.
+
+***
+## Summary
+After everything has been completed without issue, you will be presented with a small summary view of what your boot config script is called, the command you can use to run it, and the time it took to complete AutoPilot (speedrunning anyone?).
+
+
+
+You'll also receive the option to boot the file straight away, open it in your default text handler (v0.9.2 or later), or exit the program.
+
