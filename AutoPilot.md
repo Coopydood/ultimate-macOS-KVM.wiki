@@ -179,7 +179,7 @@ If a sub-operation is required, this will be indicated by a dropdown arrow under
 ## Summary
 After everything has been completed without issue, you will be presented with a small summary view of what your boot config script is called, the command you can use to run it, and the time it took to complete AutoPilot (speedrunning anyone?).
 
-
+![AutoPilot post-success screen.](https://github.com/Coopydood/ultimate-macOS-KVM/assets/39441479/a95f7741-b029-4596-be99-c9fa8b51bb9f)
 
 You'll also receive the option to boot the file straight away, open it in your default text handler (v0.9.2 or later), or exit the program.
 
