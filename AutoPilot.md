@@ -8,6 +8,8 @@ The way it works is by asking you - the user - a series of questions about your 
 The generated script file is **immediately valid** and can be run instantly after AutoPilot completes - which in most cases is under 3 minutes - depending on what you choose to customise. This makes it super easy to get a basic macOS VM up and running with zero user tinkering, all while catering to personal preferences.
 
 With the intro out of the way, I'll now go into more detail about each AutoPilot stage, including acceptable values and how to enter them.
+***
+NOTE: Any "Accepted" values with a **bold** suffix indicate that you must include it when inputting your custom value into AutoPilot, such as file extensions.
 
 ***
 ## 1. Name your config file
