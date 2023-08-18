@@ -56,6 +56,13 @@ Doing so with an unsupported OS may have unexpected consequences, and ones I am 
 
 You probably don't have ``qemu-tools`` installed.
 
+However, if the issue persists, you can try making the HDD file yourself:
+```sh
+$ qemu-img create -f qcow2 HDD.qcow2 <size>G 
+```
+
+then try running AutoPilot again. It will detect the disk file and ask if you want to use it.
+
 </details>
 
 <details><summary><h5>AutoPilot exits silently during user questions</h5></summary>
