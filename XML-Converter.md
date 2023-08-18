@@ -20,7 +20,7 @@ Therefore, users with AutoPilot boot scripts generated using a version of **v0.9
 - The matching AutoPilot blob files for the script are intact
 - The XML Conversion Tool is able to autodetect your script
 
-This is because as of v0.9.7, the XML Conversion Tool can now work using blobs - created when running AutoPilot. However, this only works when the blobs are still intact from the AP run that created your config file. They may be in the `stale` folder. If this is the case, move them to the root `blobs` folder first.
+This is because as of v0.9.7, the XML Conversion Tool can now work using blobs - created when running AutoPilot. However, this only works when the blobs are still intact from the AP run that created your config file. They may be in the `stale` folder. If this is the case, move them to the parent `blobs` folder first.
 
 No support will be provided, and no testing has been conducted into the effects of using incompatible scripts.
 
@@ -30,7 +30,9 @@ For the newest upstream boot script patches, you can *create a new AutoPilot con
 
 
 When first running the tool, you'll be given two options: 
+
 **1. Convert AutoPilot config to XML**
+
 **2. Import XML file**
 
 This document will explain what each option does.
