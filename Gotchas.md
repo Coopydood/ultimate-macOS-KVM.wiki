@@ -1,16 +1,27 @@
 ## Gotchas
 ### Things that will grab you by the balls unexpectedly
 
+
+
+***
+
+**:warning: DEPRECATED DOCUMENT**
+
+A more organised version of this document can be found in the ``Issues`` file.
+***
+
 #### Introduction
 
 You know those computery things that make you facepalm and want to give up because you have no idea why it's happening to you, and all at 3AM running on no sleep? Yeah, I know I do, and I'll be referring to these god-forsaken moments as "gotchas". Because they gotcha. Then sprinkled on some sleep deprivation for good measure. 
 
 This document is for when you learn the definition above to be true, as a comforting guide through the stages of grief. Take a look and prepare yourself, or don't and hope that you don't need to come back here. But you will. Pinkie promise. :P
 
-Please note this document will be updated frequently.
+~~Please note this document will be updated frequently.~~
 
 ***
 <details><summary><h5>main.py: Permission denied</h5></summary>
+
+**NOTE:** As of v0.9.8, files are packaged as executable by default, and do not require additional permission modifications.
 
 Awww, you little donkey. You forgot to make it executable.
 
@@ -104,6 +115,20 @@ Thankfully, this is of course an easy fix. You'll need to run the script as supe
 ```sh
 $ sudo ./boot.sh
 ```
+</details>
+
+<details><summary><h5>Unknown PCI header type "127" (vendor reset bug)</h5></summary>
+
+Sometimes, when stopping or resetting a virtual machine with an AMD GPU passed through, the "reset" mechanism used to detach the GPU from the virtual machine fails.
+
+This is due to a problem known as the **vendor reset bug**. It affects a large variety of AMD GPUs, and is a firmware-level flaw.
+
+Unfortunately, after seeing this message, the only way to use the GPU again with a VM (even the same one) is to restart the host entirely. Even this might be difficult, as the shutdown process may hang when trying to reset the GPU before power off. Make sure you save all your work, and allow as many system processes to exit as possible, and then hard-reset the host.
+
+Although annoying, it's pretty benign. You can install ``vendor-reset`` using the ``vendor-reset-dkms-git`` package, which will likely not eliminate the issue entirely, but prevents it happening as often. 
+
+It's also worth noting that some cards are affected worse than others, so occurance of the issue may vary.
+
 
 </details>
 
