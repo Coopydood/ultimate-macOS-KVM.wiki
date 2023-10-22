@@ -5,9 +5,8 @@
 
 ***
 
-**:warning: DEPRECATED DOCUMENT**
-
-A more organised version of this document can be found in the ``Issues`` file.
+> [!WARNING]
+>A more organised version of this document can be found in the ``Issues`` file.
 ***
 
 #### Introduction
