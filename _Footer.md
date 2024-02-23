@@ -2,4 +2,4 @@
 
 Written and maintained by **Coopydood**. 
 
-You can contribute to this wiki, too!
+You can [contribute](https://github.com/Coopydood/ultimate-macOS-KVM/new/dev/docs) to documentation, too!
