@@ -4,7 +4,7 @@
 
 <img align="left" src="https://github.com/Coopydood/ultimate-macOS-KVM/assets/39441479/8f69f9b9-cf23-4e8b-adf3-95862a23e2ba" height=980 width=2 />
 
-<h3>macOS Sonoma<br><sub>14.5</sub></h3>
+<h3>macOS Sonoma<br></h3>
 
 This project currently supports the latest version of macOS Sonoma, as well as every prior version down to macOS High Sierra. 
 
