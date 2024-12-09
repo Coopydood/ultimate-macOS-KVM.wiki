@@ -56,6 +56,7 @@ This method is the officially supported method of passthrough in ULTMOS, and the
 >
 > **Your host will NOT be able to use the device!!!**
 
+***
 
 ### 2.1 Kernel modules
 
@@ -102,6 +103,8 @@ Save this file, and then rebuild your kernel image:
 sudo mkinitcpio -P
 ```
 You do not have to reboot yet.
+
+***
 
 ### 2.2 Kernel parameters
 
@@ -153,5 +156,7 @@ linux	/vmlinuz-linux-zen root=UUID=... rw rootfstype=ext4 intel_iommu=on iommu=p
 If using Grub Customizer, save the changes. If you are editing GRUB manually, run ``sudo grub-mkconfig -o /boot/grub/grub.cfg``.
 
 You should then reboot.
+
+***
 
 ### 2.3 IOMMU groups
